@@ -52,7 +52,6 @@ export default function TopBar() {
         <div className="flex justify-between items-center gap-2 sm:gap-2 flex-nowrap">
           {/* LEFT SIDE */}
           <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 flex-nowrap min-w-0">
-
             {/* Country */}
             <Dropdown
               trigger={
@@ -73,7 +72,9 @@ export default function TopBar() {
                 >
                   <span className="text-xl">{c.flag}</span>
                   <span>{c.name}</span>
-                  <span className="ml-auto text-gray-500 text-sm">{c.currency}</span>
+                  <span className="ml-auto text-gray-500 text-sm">
+                    {c.currency}
+                  </span>
                 </button>
               ))}
             </Dropdown>
@@ -132,7 +133,7 @@ export default function TopBar() {
           <div className="flex items-center gap-3 sm:gap-5 text-[13px] sm:text-sm flex-nowrap">
             <Link
               href="#"
-              className="flex items-center gap-1.5 hover:text-white/80 transition whitespace-nowrap"
+              className="hidden sm:flex items-center gap-1.5 hover:text-white/80 transition whitespace-nowrap"
             >
               <Shield size={15} className="text-green-400" />
               <span>{t.topbar.iata}</span>
