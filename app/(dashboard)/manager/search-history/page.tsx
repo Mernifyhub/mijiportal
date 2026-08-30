@@ -1,4 +1,4 @@
-import SearchHistoryPage from "@/app/components/admin/SearchHistoryPage";
+import SearchHistoryPage from "@/components/admin/SearchHistoryPage";
 
 
 export const metadata = {

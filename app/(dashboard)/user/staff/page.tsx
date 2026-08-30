@@ -11,7 +11,7 @@ import {
   CreditCard, BarChart3, ChevronRight, CheckCircle2, AlertCircle,
   LayoutDashboard, TicketsPlane, UserCircle,
 } from "lucide-react";
-import AgentTopBar from "@/app/components/agent/AgentTopBar";
+import AgentTopBar from "@/components/agent/AgentTopBar";
 import { apiClient } from "@/lib/api";
 
 // ==================== TYPES ====================

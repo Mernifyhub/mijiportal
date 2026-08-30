@@ -2,7 +2,6 @@
 
 import {
   Plane,
-  Shield,
   Facebook,
   Twitter,
   Instagram,
@@ -14,15 +13,48 @@ import {
   Send,
   ArrowUpRight,
   Sparkles,
+  ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import useApp from "./hooks/useApp";
 
+// 🎯 প্রতিটি দেশের ফোন, ইমেইল এবং ঠিকানার সম্পূর্ণ ডাটা
+const CONTACT_DATA = {
+  uae: {
+    country: "UAE",
+    phone: "+971-4-123-4567",
+    email: "dubai@miji.com",
+    address: "Business Bay, Dubai, UAE",
+    tel: "+97141234567",
+  },
+  ksa: {
+    country: "KSA",
+    phone: "+966-0560-8992",
+    email: "support@miji.com",
+    address: "Riyadh, Riyadh Region, KSA",
+    tel: "+96605608992",
+  },
+  bd: {
+    country: "BD",
+    phone: "+880-1712-345678",
+    email: "dhaka@miji.com",
+    address: "Gulshan, Dhaka, Bangladesh",
+    tel: "+8801712345678",
+  },
+};
+
+type CountryKey = keyof typeof CONTACT_DATA;
+
 export default function Footer() {
   const { country, t, container } = useApp();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // 🎯 ডিফল্টভাবে UAE সিলেক্ট করা
+  const [activeTab, setActiveTab] = useState<CountryKey>("uae");
+
+  const activeContact = CONTACT_DATA[activeTab];
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +80,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#0A2540] via-[#06182f] to-black text-gray-400 overflow-hidden">
-      {/* ✅ Toaster included in same file */}
+    <footer className="relative bg-gradient-to-b from-[#0B2238] via-[#051424] via-45% to-black to-80% text-gray-400 overflow-hidden">
       <Toaster
         position="top-right"
         toastOptions={{
@@ -60,28 +91,18 @@ export default function Footer() {
             border: "1px solid rgba(255,255,255,0.15)",
             boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
           },
-          success: {
-            iconTheme: {
-              primary: "#22c55e",
-              secondary: "#fff",
-            },
-          },
-          error: {
-            iconTheme: {
-              primary: "#ef4444",
-              secondary: "#fff",
-            },
-          },
+          success: { iconTheme: { primary: "#22c55e", secondary: "#fff" } },
+          error: { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
         }}
       />
 
-      {/* ═══════════ Background Effects ═══════════ */}
+      {/* Subtle Ambient Background Glows */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[150px]" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-500/8 rounded-full blur-[150px]" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[160px]" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[160px]" />
       </div>
 
-      {/* ═══════════ TOP CTA STRIP ═══════════ */}
+      {/* ═══════════ TOP CTA STRIP (NEWSLETTER) ═══════════ */}
       <div className="relative border-b border-white/5">
         <div className={`${container} py-10`}>
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950/60 via-slate-900/60 to-red-950/40 backdrop-blur-xl p-6 md:p-8 shadow-2xl shadow-blue-500/10">
@@ -104,7 +125,6 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Subscribe Form */}
               <form
                 onSubmit={handleSubscribe}
                 className="flex flex-col sm:flex-row gap-2 w-full lg:w-auto lg:min-w-[400px]"
@@ -124,31 +144,10 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 h-11 bg-red-600 hover:bg-red-700 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors duration-200 active:scale-[0.98] shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-5 h-11 bg-red-600 hover:bg-red-700 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors duration-200 active:scale-[0.98] shadow-md disabled:opacity-60"
                 >
                   {loading ? (
-                    <>
-                      <svg
-                        className="animate-spin w-4 h-4"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
-                      </svg>
-                      Sending...
-                    </>
+                    "Sending..."
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
@@ -164,9 +163,9 @@ export default function Footer() {
 
       {/* ═══════════ MAIN FOOTER GRID ═══════════ */}
       <div className={`${container} relative py-12`}>
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pb-10 border-b border-white/5">
-          
-          {/* Brand Column (4 cols) */}
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pb-10">
+
+          {/* Brand Column */}
           <div className="col-span-2 md:col-span-4">
             <div className="flex items-center gap-3 mb-4">
               <div className="relative">
@@ -196,7 +195,6 @@ export default function Footer() {
               {t.footer.desc} {country.name} since 2015. Empowering travel agencies with cutting-edge technology and global airline partnerships.
             </p>
 
-            {/* Trust Stats */}
             <div className="grid grid-cols-3 gap-2 mb-6">
               {[
                 { value: "500+", label: "Agencies", color: "from-blue-300 to-cyan-300" },
@@ -214,20 +212,12 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Social Links */}
             <div className="flex gap-2">
-              {[
-                { Icon: Facebook, color: "hover:bg-blue-600" },
-                { Icon: Twitter, color: "hover:bg-sky-500" },
-                { Icon: Instagram, color: "hover:bg-gradient-to-tr hover:from-yellow-500 hover:via-pink-500 hover:to-purple-600" },
-                { Icon: Linkedin, color: "hover:bg-blue-700" },
-                { Icon: Youtube, color: "hover:bg-red-600" },
-              ].map(({ Icon, color }, i) => (
+              {[Facebook, Twitter, Instagram, Linkedin, Youtube].map((Icon, i) => (
                 <a
                   key={i}
                   href="#"
-                  aria-label={`Social link ${i}`}
-                  className={`w-9 h-9 bg-white/5 backdrop-blur-md rounded-lg flex items-center justify-center text-white/60 hover:text-white transition-colors duration-300 shadow-md ${color}`}
+                  className="w-9 h-9 bg-white/5 backdrop-blur-md rounded-lg flex items-center justify-center text-white/60 hover:text-white transition-colors duration-300 shadow-md"
                 >
                   <Icon size={16} />
                 </a>
@@ -235,7 +225,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services (2 cols) */}
+          {/* Services */}
           <div className="col-span-1 md:col-span-2">
             <h4 className="text-white font-bold mb-4 text-xs uppercase tracking-[0.2em] flex items-center gap-2">
               <div className="w-1 h-3 bg-gradient-to-b from-blue-400 to-red-400 rounded-full" />
@@ -247,14 +237,13 @@ export default function Footer() {
                   <a href="#" className="text-white/50 hover:text-blue-300 transition flex items-center gap-1.5 group">
                     <span className="w-1 h-1 bg-red-400 rounded-full opacity-0 group-hover:opacity-100 transition" />
                     <span>{item}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company (2 cols) */}
+          {/* Company */}
           <div className="col-span-1 md:col-span-2">
             <h4 className="text-white font-bold mb-4 text-xs uppercase tracking-[0.2em] flex items-center gap-2">
               <div className="w-1 h-3 bg-gradient-to-b from-blue-400 to-red-400 rounded-full" />
@@ -266,62 +255,129 @@ export default function Footer() {
                   <a href="#" className="text-white/50 hover:text-blue-300 transition flex items-center gap-1.5 group">
                     <span className="w-1 h-1 bg-red-400 rounded-full opacity-0 group-hover:opacity-100 transition" />
                     <span>{item}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact (4 cols) */}
+          {/* Contact */}
           <div className="col-span-2 md:col-span-4">
-            <h4 className="text-white font-bold mb-4 text-xs uppercase tracking-[0.2em] flex items-center gap-2">
-              <div className="w-1 h-3 bg-gradient-to-b from-blue-400 to-red-400 rounded-full" />
-              {t.footer.contact}
-            </h4>
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="text-white font-bold text-xs uppercase tracking-[0.2em] flex items-center gap-2">
+                <div className="w-1 h-3 bg-gradient-to-b from-blue-400 to-red-400 rounded-full" />
+                {t.footer.contact}
+              </h4>
+
+              {/* KSA | UAE | BD TABS */}
+              <div className="flex gap-1 bg-white/5 p-1 rounded-lg border border-white/5">
+                {(["ksa", "uae", "bd"] as const).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActiveTab(key)}
+                    className={`px-2.5 py-0.5 text-[10px] font-bold rounded transition-all duration-200 ${
+                      activeTab === key
+                        ? "bg-gradient-to-r from-blue-500/30 to-red-500/30 text-white border border-white/20 shadow-sm"
+                        : "text-white/40 hover:text-white/80"
+                    }`}
+                  >
+                    {key.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-3">
-              <a href="tel:+96605608992" className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors shadow-md">
+              {/* Call us */}
+              <a
+                href={`tel:${activeContact.tel}`}
+                className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors shadow-md"
+              >
                 <div className="w-9 h-9 bg-gradient-to-br from-green-500/20 to-emerald-500/20 backdrop-blur-md rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                   <Phone size={15} className="text-green-300" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] text-white/40 uppercase tracking-wider">Call us</p>
-                  <p className="text-sm text-white/80 group-hover:text-white transition truncate">+966-0560-8992</p>
+                  <p className="text-[10px] text-white/40 uppercase tracking-wider">
+                    Call us ({activeContact.country})
+                  </p>
+                  <p className="text-sm text-white/80 group-hover:text-white transition truncate">
+                    {activeContact.phone}
+                  </p>
                 </div>
               </a>
 
-              <a href="mailto:support@miji.com" className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors shadow-md">
+              {/* Email us */}
+              <a
+                href={`mailto:${activeContact.email}`}
+                className="group flex items-center gap-3 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-colors shadow-md"
+              >
                 <div className="w-9 h-9 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 backdrop-blur-md rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                   <Mail size={15} className="text-blue-300" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] text-white/40 uppercase tracking-wider">Email us</p>
-                  <p className="text-sm text-white/80 group-hover:text-white transition truncate">support@miji.com</p>
+                  <p className="text-[10px] text-white/40 uppercase tracking-wider">
+                    Email us ({activeContact.country})
+                  </p>
+                  <p className="text-sm text-white/80 group-hover:text-white transition truncate">
+                    {activeContact.email}
+                  </p>
                 </div>
               </a>
 
+              {/* Visit us */}
               <div className="group flex items-start gap-3 p-2.5 rounded-xl bg-white/5 shadow-md">
-                <div className="w-9 h-9 bg-gradient-to-br from-red-500/20 to-orange-500/20 backdrop-blur-md rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                <div className="w-9 h-9 bg-gradient-to-br from-red-500/20 to-orange-500/20 backdrop-blur-md rounded-lg flex items-center justify-center flex-shrink-0 shadow-md mt-0.5">
                   <MapPin size={15} className="text-red-300" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] text-white/40 uppercase tracking-wider">Visit us</p>
-                  <p className="text-sm text-white/80 leading-tight">Riyadh, Riyadh Region, KSA</p>
+                  <p className="text-[10px] text-white/40 uppercase tracking-wider">
+                    Visit us ({activeContact.country})
+                  </p>
+                  <p className="text-sm text-white/80 leading-tight">
+                    {activeContact.address}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ═══════════ COPYRIGHT ═══════════ */}
-        <div className="pt-6 text-center">
-          <p className="text-[11px] text-white/40">
+        {/* ═══════════ BOTTOM: COPYRIGHT & PAYMENT GATEWAYS ═══════════ */}
+        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-white/40 text-center md:text-left">
             © {new Date().getFullYear()}{" "}
             <span className="bg-gradient-to-r from-blue-300 to-red-300 bg-clip-text text-transparent font-semibold">
-              MIJI 
+              MIJI
             </span>{" "}
             • {t.footer.rights}
           </p>
+
+          {/* 🎯 স্টাইলিশ এবং প্রিমিয়াম Secure Payment টাইটেল সহ গেটওয়ে */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <h1 className="text-xs uppercase tracking-widest font-bold text-white/60 flex items-center gap-1.5 mr-1 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>
+                <span className="text-white font-extrabold">Secure</span> Payment:
+              </span>
+            </h1>
+
+            <div className="h-7 px-2.5 bg-white rounded-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <span className="text-[#E2136E] font-extrabold text-[11px] tracking-tight">bKash</span>
+            </div>
+            <div className="h-7 px-2.5 bg-white rounded-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <span className="text-[#ED1C24] font-extrabold text-[11px] tracking-tight">নগদ</span>
+            </div>
+            <div className="h-7 px-2.5 bg-[#4F008C] rounded-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <span className="text-white font-bold text-[11px] tracking-tight">stc pay</span>
+            </div>
+            <div className="h-7 px-2.5 bg-white rounded-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <span className="text-[#005C9E] font-bold text-[10px] tracking-tight">SSLCOMMERZ</span>
+            </div>
+            <div className="h-7 px-2.5 bg-[#635BFF] rounded-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <span className="text-white font-bold text-[11px] tracking-tight">stripe</span>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

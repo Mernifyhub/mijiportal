@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
-import SearchResultsPage from "@/app/components/search-results/SearchResultsPage";
+import SearchResultsPage from "@/components/search-results/SearchResultsPage";
 
 function SearchResultsLoading() {
   return (

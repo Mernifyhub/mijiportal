@@ -1,4 +1,4 @@
-import ManualOperation from "@/app/components/admin/ManualOperation";
+import ManualOperation from "@/components/admin/ManualOperation";
 
 export const metadata = {
   title: "Manual Operations | Travel Management System",

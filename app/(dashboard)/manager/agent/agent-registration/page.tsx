@@ -1,4 +1,4 @@
-import AgentForm from "@/app/components/agent/AgentForm";
+import AgentForm from "@/components/agent/AgentForm";
 
 export default function RegisterPage() {
   return (

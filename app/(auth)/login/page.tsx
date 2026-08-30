@@ -5,7 +5,7 @@ import {Eye,EyeOff,ShieldCheck,BarChart3,Globe,LogIn,RefreshCw,ArrowLeft,Lock,Ma
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api";
-import Footer from "@/app/components/homepage/Footer";
+import Footer from "@/components/homepage/Footer";
 
 type Step = "credentials" | "otp";
 

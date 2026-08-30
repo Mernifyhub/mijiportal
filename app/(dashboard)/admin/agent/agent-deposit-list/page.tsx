@@ -1,4 +1,4 @@
-import AgentDepositList from "@/app/components/agent/AgentDepositList";
+import AgentDepositList from "@/components/agent/AgentDepositList";
 
 export default function AgentDepositPage() {
   return <AgentDepositList />;

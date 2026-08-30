@@ -1,6 +1,6 @@
-import Navbar from "@/app/components/homepage/Navbar";
-import Holidays from "@/app/components/homepage/navmenu/Holidays";
-import TopBar from "@/app/components/homepage/TopBar";
+import Navbar from "@/components/homepage/Navbar";
+import Holidays from "@/components/homepage/navmenu/Holidays";
+import TopBar from "@/components/homepage/TopBar";
 
 export const metadata = {
   title: "Holiday Packages",

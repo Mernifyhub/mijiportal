@@ -8,16 +8,16 @@ import {
 } from "lucide-react";
 import { apiClient } from "@/lib/api";
 
-import { PassengerForm, UserBalance } from "@/app/components/agent/flight/types";
-import { defaultPassenger } from "@/app/components/agent/flight/constants";
-import { fmtMoney } from "@/app/components/agent/flight/helpers";
+import { PassengerForm, UserBalance } from "@/components/agent/flight/types";
+import { defaultPassenger } from "@/components/agent/flight/constants";
+import { fmtMoney } from "@/components/agent/flight/helpers";
 
 // Components
-import DepositModal       from "@/app/components/agent/flight/DepositModal";
-import BookingNavbar      from "@/app/components/agent/flight/BookingNavbar";
-import InsufficientBanner from "@/app/components/agent/flight/InsufficientBanner";
-import PassengerCard      from "@/app/components/agent/flight/PassengerCard";
-import FlightSummary      from "@/app/components/agent/flight/FlightSummary";
+import DepositModal       from "@/components/agent/flight/DepositModal";
+import BookingNavbar      from "@/components/agent/flight/BookingNavbar";
+import InsufficientBanner from "@/components/agent/flight/InsufficientBanner";
+import PassengerCard      from "@/components/agent/flight/PassengerCard";
+import FlightSummary      from "@/components/agent/flight/FlightSummary";
 
 function BookingPageInner() {
   const router       = useRouter();

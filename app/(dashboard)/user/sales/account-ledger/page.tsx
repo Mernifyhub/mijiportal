@@ -10,11 +10,11 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { apiClient } from "@/lib/api";
 
-import ToastContainer from "@/app/components/agent/ledger/ToastContainer";
-import ExportDropdown from "@/app/components/agent/ledger/ExportDropdown";
-import TransactionDetailModal from "@/app/components/agent/ledger/TransactionDetailModal";
-import { LedgerEntry, Toast, LedgerSummary, } from "@/app/components/agent/ledger/types";
-import { getTypeConfig, formatCurrency, formatDate, formatTime } from "@/app/components/agent/ledger/constants";
+import ToastContainer from "@/components/agent/ledger/ToastContainer";
+import ExportDropdown from "@/components/agent/ledger/ExportDropdown";
+import TransactionDetailModal from "@/components/agent/ledger/TransactionDetailModal";
+import { LedgerEntry, Toast, LedgerSummary, } from "@/components/agent/ledger/types";
+import { getTypeConfig, formatCurrency, formatDate, formatTime } from "@/components/agent/ledger/constants";
 
 export default function UserLedgerPage() {
   // ── States ──

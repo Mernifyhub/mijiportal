@@ -1,4 +1,4 @@
-import AgentAllReport from "@/app/components/agent/sales/agentAllReport";
+import AgentAllReport from "@/components/agent/sales/agentAllReport";
 
 export default function Page() {
   return <AgentAllReport />;

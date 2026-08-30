@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import useApp from "../hooks/useApp";
-import { convertPrice } from "@/app/components/homepage/lib/currencyRates";
+import { convertPrice } from "@/components/homepage/lib/currencyRates";
 
 const countries = [
   { name: "United Arab Emirates", time: "3-5 Days", basePriceBDT: 8500, success: "98%", image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070", flag: "🇦🇪" },

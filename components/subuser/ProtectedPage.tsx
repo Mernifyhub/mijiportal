@@ -1,10 +1,10 @@
 // app/components/ProtectedPage.tsx
 "use client";
 
-import React from "react"; // ← add করো
-import { usePermission } from "@/app/hooks/usePermission";
-import AccessDenied from "@/app/components/subuser/AccessDenied";
-import AgentTopBar from "@/app/components/agent/AgentTopBar";
+import React from "react";
+import { usePermission } from "@/hooks/usePermission";
+import AccessDenied from "@/components/subuser/AccessDenied";
+import AgentTopBar from "@/components/agent/AgentTopBar";
 
 interface ProtectedPageProps {
   children:       React.ReactNode;

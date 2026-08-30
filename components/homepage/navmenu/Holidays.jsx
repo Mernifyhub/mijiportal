@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import useApp from "../hooks/useApp";
-import { convertPrice } from "@/app/components/homepage/lib/currencyRates";
+import { convertPrice } from "@/components/homepage/lib/currencyRates";
 
 const allPackages = [
   { name: "Thailand Explorer", location: "Thailand", basePriceBDT: 45000, days: "5D/4N", rating: 4.8, image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?q=80&w=2070", tag: "Popular", region: "Asia", visa: "On Arrival", visaInfo: "VOA - 15 Days" },

@@ -1,4 +1,4 @@
-import AgentListTable from "@/app/components/agent/AgentLishtTable";
+import AgentListTable from "@/components/agent/AgentLishtTable";
 
 export default function ActiveAgentPage( {defaultStatus = "active"} ) {
   return (

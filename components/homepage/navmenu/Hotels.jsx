@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import useApp from "../hooks/useApp";
-import { convertPrice } from "@/app/components/homepage/lib/currencyRates";
+import { convertPrice } from "@/components/homepage/lib/currencyRates";
 
 const hotels = [
   { name: "Burj Al Arab", location: "Dubai, UAE", basePriceBDT: 45000, rating: 5, reviews: 2847, image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070", region: "Middle East" },

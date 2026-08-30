@@ -1,6 +1,6 @@
-import Navbar from "@/app/components/homepage/Navbar";
-import Visa from "@/app/components/homepage/navmenu/Visa";
-import TopBar from "@/app/components/homepage/TopBar";
+import Navbar from "@/components/homepage/Navbar";
+import Visa from "@/components/homepage/navmenu/Visa";
+import TopBar from "@/components/homepage/TopBar";
 
 export const metadata = {
   title: "Visa Services",

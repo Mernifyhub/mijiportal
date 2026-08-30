@@ -1,4 +1,4 @@
-import ImportBookingCard from "@/app/components/all-booking/ImportBookingCard";
+import ImportBookingCard from "@/components/all-booking/ImportBookingCard";
 
 
 export const metadata = {

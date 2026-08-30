@@ -8,17 +8,17 @@ import { apiClient } from "@/lib/api";
 import { extractFareFromBooking, calculateFare } from "@/lib/fare";
 
 // Components
-import { TYPE_MAP, COLOR_MAP } from "@/app/components/admin/request-process/configs";
-import RequestHeader   from "@/app/components/admin/request-process/RequestHeader";
-import LockedWarning   from "@/app/components/admin/request-process/LockedWarning";
-import SuccessBanner   from "@/app/components/admin/request-process/SuccessBanner";
-import BookingInfoCard from "@/app/components/admin/request-process/BookingInfoCard";
-import TicketInfoForm  from "@/app/components/admin/request-process/TicketInfoForm";
-import PassengerList   from "@/app/components/admin/request-process/PassengerList";
-import AgentInfoCard   from "@/app/components/admin/request-process/AgentInfoCard";
-import FareBreakdown   from "@/app/components/admin/request-process/FareBreakdown";
-import AgentRemarksCard from "@/app/components/admin/request-process/AgentRemarksCard";
-import ActionPanel     from "@/app/components/admin/request-process/ActionPanel";
+import { TYPE_MAP, COLOR_MAP } from "@/components/admin/request-process/configs";
+import RequestHeader   from "@/components/admin/request-process/RequestHeader";
+import LockedWarning   from "@/components/admin/request-process/LockedWarning";
+import SuccessBanner   from "@/components/admin/request-process/SuccessBanner";
+import BookingInfoCard from "@/components/admin/request-process/BookingInfoCard";
+import TicketInfoForm  from "@/components/admin/request-process/TicketInfoForm";
+import PassengerList   from "@/components/admin/request-process/PassengerList";
+import AgentInfoCard   from "@/components/admin/request-process/AgentInfoCard";
+import FareBreakdown   from "@/components/admin/request-process/FareBreakdown";
+import AgentRemarksCard from "@/components/admin/request-process/AgentRemarksCard";
+import ActionPanel     from "@/components/admin/request-process/ActionPanel";
 
 export default function AdminRequestProcessPage() {
   const router    = useRouter();

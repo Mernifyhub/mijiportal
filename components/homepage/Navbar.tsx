@@ -20,11 +20,11 @@ export default function Navbar() {
 
   // ✅ Updated with /pages/ prefix
   const navItems = [
-    { label: t.nav.flights, href: "/pages/flights" },
-    { label: t.nav.hotels, href: "/pages/hotels" },
-    { label: t.nav.umrah, href: "/pages/umrah" },
-    { label: t.nav.visa, href: "/pages/visa" },
-    { label: t.nav.holidays, href: "/pages/holidays" },
+    { label: t.nav.flights, href: "/flights" },
+    { label: t.nav.hotels, href: "/hotels" },
+    { label: t.nav.umrah, href: "/umrah" },
+    { label: t.nav.visa, href: "/visa" },
+    { label: t.nav.holidays, href: "/holidays" },
   ];
 
   return (

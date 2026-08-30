@@ -1,6 +1,6 @@
-import Navbar from "@/app/components/homepage/Navbar";
-import Flights from "@/app/components/homepage/navmenu/Flights";
-import TopBar from "@/app/components/homepage/TopBar";
+import Navbar from "@/components/homepage/Navbar";
+import Flights from "@/components/homepage/navmenu/Flights";
+import TopBar from "@/components/homepage/TopBar";
 
 export const metadata = {
   title: "Flights",

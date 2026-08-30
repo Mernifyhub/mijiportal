@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import AgentTopBar from "@/app/components/agent/AgentTopBar";
+import AgentTopBar from "@/components/agent/AgentTopBar";
 import { apiClient } from "@/lib/api";
 
 // ==================== TYPES ====================

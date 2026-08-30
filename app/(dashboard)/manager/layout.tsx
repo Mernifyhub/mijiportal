@@ -1,5 +1,5 @@
 
-import AdminSideBar from '@/app/components/admin/AdminSidebar';
+import AdminSideBar from '@/components/admin/AdminSidebar';
 
 export default function ManagerLayout({children}:{children:React.ReactNode}){
 

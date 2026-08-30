@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import useApp from "../hooks/useApp";
-import { convertPrice } from "@/app/components/homepage/lib/currencyRates";
+import { convertPrice } from "@/components/homepage/lib/currencyRates";
 
 const BASE_PACKAGES = [
   {

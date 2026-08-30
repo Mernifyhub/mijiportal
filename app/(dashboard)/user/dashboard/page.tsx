@@ -9,7 +9,7 @@ import {
   Award, Target, Zap, Globe, Shield, Phone, Mail,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import AgentTopBar from "@/app/components/agent/AgentTopBar";
+import AgentTopBar from "@/components/agent/AgentTopBar";
 import { apiClient } from "@/lib/api";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
