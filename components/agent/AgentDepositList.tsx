@@ -12,7 +12,7 @@ import {
   TrendingUp, Activity,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import AdminTopBar from "@/app/components/admin/AdminTopBar";
+import AdminTopBar from "@/components/admin/AdminTopBar";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 interface DepositRequest {

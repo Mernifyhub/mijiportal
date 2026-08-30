@@ -20,7 +20,7 @@ import {
   DollarSign,
   Briefcase,
 } from "lucide-react";
-import GroupFareCard from "@/app/components/admin/GroupFareCard";
+import GroupFareCard from "@/components/admin/GroupFareCard";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 export interface GroupFare {

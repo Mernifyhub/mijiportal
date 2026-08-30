@@ -1,4 +1,4 @@
-import PartialPaymentPage from "@/app/components/admin/PartialPaymentPage";
+import PartialPaymentPage from "@/components/admin/PartialPaymentPage";
 
 
 export const metadata = {

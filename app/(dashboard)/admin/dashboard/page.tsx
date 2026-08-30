@@ -4,18 +4,18 @@
 import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { apiClient } from "@/lib/api";
-import AdminTopBar from "@/app/components/admin/AdminTopBar";
+import AdminTopBar from "@/components/admin/AdminTopBar";
 
 // Shared Dashboard Components
-import WelcomeCard from "@/app/components/admin/dashboard/WelcomeCard";
-import BookingRequestsSection from "@/app/components/admin/dashboard/BookingRequestsSection";
-import SystemOverview from "@/app/components/admin/dashboard/SystemOverview";
-import RecentBookingsTable from "@/app/components/admin/dashboard/RecentBookingsTable";
-import RecentDeposits from "@/app/components/admin/dashboard/RecentDeposits";
-import TopAgents from "@/app/components/admin/dashboard/TopAgents";
-import QuickActions from "@/app/components/admin/dashboard/QuickActions";
-import BottomStatsCards from "@/app/components/admin/dashboard/BottomStatsCards";
-import AdminControlCenter from "@/app/components/admin/dashboard/AdminControlCenter";
+import WelcomeCard from "@/components/admin/dashboard/WelcomeCard";
+import BookingRequestsSection from "@/components/admin/dashboard/BookingRequestsSection";
+import SystemOverview from "@/components/admin/dashboard/SystemOverview";
+import RecentBookingsTable from "@/components/admin/dashboard/RecentBookingsTable";
+import RecentDeposits from "@/components/admin/dashboard/RecentDeposits";
+import TopAgents from "@/components/admin/dashboard/TopAgents";
+import QuickActions from "@/components/admin/dashboard/QuickActions";
+import BottomStatsCards from "@/components/admin/dashboard/BottomStatsCards";
+import AdminControlCenter from "@/components/admin/dashboard/AdminControlCenter";
 
 export default function AdminDashboardPage() {
   const [data, setData] = useState<any>(null);
